@@ -89,8 +89,10 @@ For a failed campaign with a nonempty stored fold, a `rounds: 0` refire is itsel
 - Without front matter, the whole prompt is rulings text. Omitted rounds uses the normal
   panel cap. `rounds: 0` is refused when the campaign is parked because findings lack
   detail ("mint-only cannot repair the review"): use `rounds: 1` there, so one review
-  round restores the missing detail before the mint. An evidence list replaces the
-  inherited list (an empty list clears it);
+  round restores the missing detail before the mint. An evidence list adds to the
+  inherited list; to replace it, write `evidence: { replace: true, include: [...] }`
+  (`include: []` with `replace: true` clears it). The refire reply counts what was added
+  and removed;
   a prompt holding only front matter records no ruling. Unknown keys, block-form evidence
   and malformed values refuse before launch.
 - `mint: owner` in draft or refire front matter (default `mint: auto`) holds every mint for
